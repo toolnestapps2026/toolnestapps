@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JPG PNG to PDF Maker Online Free - ToolNest</title><meta name="description" content="Convert JPG, PNG and other images to PDF online free. Add multiple photos and download one PDF. No sign up."><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style>body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0;color:#172033}.wrap{max-width:760px;margin:auto;padding:18px}.box{background:#fff;border-radius:16px;padding:22px;box-shadow:0 2px 12px #0001}input,button{width:100%;padding:14px;margin:10px 0;font-size:16px;border-radius:10px}button{background:#0284c7;color:#fff;border:0;cursor:pointer}a{color:#0284c7}</style></head><body><div class="wrap"><p><a href="index.html">← ToolNest Apps Home</a></p><div class="box"><h1>JPG PNG to PDF Maker</h1><p>Select one or more JPG, PNG, WebP images. They will be joined into one PDF file, one photo per page.</p><input type="file" id="f" accept="image/*" multiple><button onclick="make()">Make PDF & Download</button><p id="s"></p></div></div><script>
+async function make(){let files=[...f.files];if(!files.length)return alert('Select images first');s.textContent='Making PDF...';const {jsPDF}=window.jspdf;let doc;
+for(let i=0;i<files.length;i++){let url=await new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(files[i])});
+let img=await new Promise(r=>{let im=new Image();im.onload=()=>r(im);im.src=url});
+let c=document.createElement('canvas');c.width=img.width;c.height=img.height;c.getContext('2d').drawImage(img,0,0);
+let jpg=c.toDataURL('image/jpeg',.92),landscape=img.width>img.height;
+if(i==0)doc=new jsPDF({orientation:landscape?'landscape':'portrait',unit:'px',format:[img.width,img.height]});else doc.addPage([img.width,img.height],landscape?'landscape':'portrait');
+doc.addImage(jpg,'JPEG',0,0,img.width,img.height)}
+doc.save('toolnest-images.pdf');s.textContent='Done! PDF downloaded.'}
+</script></body></html>
